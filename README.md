@@ -121,6 +121,7 @@ tmux show-options -gv status-right | grep -c continuum_save.sh   # expect 1
 - `dot_*`, `private_*`: files managed into `$HOME`
 - `run_*`: ordered chezmoi provisioning scripts
 - `.chezmoitemplates/`: shared rendered shell content
-- `dot_pi/`: Pi settings and locally managed skills
+- `dot_pi/`: Pi settings
+- `dot_agents/skills/`: skills in the [Agent Skills](https://agentskills.io/specification) format, installed to `~/.agents/skills` (read by Pi and Codex) and linked into `~/.claude/skills` by `run_after_10-link-claude-skills.sh`; a private layer adds its own the same way
 - `tests/`: repository-level policy and provisioning tests
 - `docs/`: focused design and implementation records
