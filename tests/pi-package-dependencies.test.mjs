@@ -19,7 +19,6 @@ function pkg(path) {
 
 const REPOSITORY_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const PI_TOOLS_SOURCE = 'git:git@github.com:dvdkrv/pi-tools.git@v0.6.5';
-const SUPERPOWERS_SOURCE = 'git:github.com/obra/superpowers@v6.2.0';
 
 function renderPiSettings() {
   const root = mkdtempSync(join(tmpdir(), 'dotfiles-pi-settings-'));
@@ -67,7 +66,7 @@ test('extracted Pi implementation and TypeScript workspace are absent', () => {
   assert.equal(existsSync('tsconfig.json'), false, 'root TypeScript configuration should be extracted');
 });
 
-test('pi settings load the signed Pi tools release and pinned Superpowers exactly once', () => {
+test('pi settings load the signed Pi tools release exactly once, and no Superpowers', () => {
   const settings = renderPiSettings();
 
   assert.equal(
@@ -76,7 +75,7 @@ test('pi settings load the signed Pi tools release and pinned Superpowers exactl
     "Pi should follow the terminal's light/dark appearance with its built-in system theme",
   );
   assert.equal(settings.packages.filter((source) => source === PI_TOOLS_SOURCE).length, 1);
-  assert.equal(settings.packages.filter((source) => source === SUPERPOWERS_SOURCE).length, 1);
+  assert.equal(settings.packages.some((source) => /superpowers/i.test(source)), false);
   assert.equal(
     settings.packages.some((source) => /pi-(worktree|task|loop|claude|messaging|theme)(?:\/|$)/.test(source)),
     false,
@@ -114,19 +113,18 @@ test('pi package installer reconciles only signed git packages', () => {
   const script = readFileSync('run_onchange_after_06-install-pi-packages.sh.tmpl', 'utf8');
 
   assert.match(script, /PI_TOOLS_PACKAGE="git:git@github\.com:dvdkrv\/pi-tools\.git@v0\.6\.5"/);
-  assert.match(script, /SUPERPOWERS_PACKAGE="git:github\.com\/obra\/superpowers@v6\.2\.0"/);
   assert.match(script, /pi install "\$PI_TOOLS_PACKAGE"/);
-  assert.match(script, /pi install "\$SUPERPOWERS_PACKAGE"/);
+  assert.doesNotMatch(script, /superpowers/i);
   assert.match(script, /POWERLINE_PACKAGE="npm:pi-powerline-footer@0\.17\.2"/);
   assert.match(script, /pi install "\$POWERLINE_PACKAGE"/);
   assert.doesNotMatch(script, /pi-markdown-preview/);
   assert.doesNotMatch(script, /LOCAL_PACKAGES|npm install --omit=dev|--prefix "\$pkg"/);
 });
 
-test('shell environment disables optional Superpowers visual telemetry', () => {
-  const shell = readFileSync('.chezmoitemplates/zshrc', 'utf8');
-
-  assert.match(shell, /^export SUPERPOWERS_DISABLE_TELEMETRY=1$/m);
+test('nothing configures Superpowers any more', () => {
+  for (const path of ['.chezmoitemplates/zshrc', 'doctor.sh']) {
+    assert.doesNotMatch(readFileSync(path, 'utf8'), /superpowers/i, path);
+  }
 });
 
 test('root package is configuration-only and reproducible', () => {

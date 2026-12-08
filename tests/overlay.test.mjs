@@ -39,7 +39,7 @@ test('without an overlay, Pi settings hold only personal entries', () => {
   const settings = pi();
   assert.equal(settings.theme, 'system');
   assert.equal(settings.defaultProvider, undefined, 'the provider default comes from an overlay');
-  assert.ok(settings.packages.length >= 3);
+  assert.ok(settings.packages.length >= 2);
   assert.ok(settings.packages.every((source) => /^(git|npm):/.test(source)), 'no local or private checkouts');
 });
 
