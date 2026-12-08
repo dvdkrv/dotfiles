@@ -23,7 +23,7 @@ jobs:
       - name: Install system tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes build-essential jq shellcheck
+          sudo apt-get install --yes build-essential jq shellcheck zsh
           curl -fsSL https://github.com/twpayne/chezmoi/releases/download/v2.70.3/chezmoi_2.70.3_linux_amd64.tar.gz \
             | sudo tar -xz -C /usr/local/bin chezmoi
           curl -fsSL https://github.com/neovim/neovim/releases/download/v0.12.2/nvim-linux-x86_64.tar.gz \
