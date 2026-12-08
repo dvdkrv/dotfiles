@@ -22,6 +22,23 @@ test('every skill is an Agent Skill whose name matches its folder', () => {
   }
 });
 
+const WORKFLOW = ['writing-skills', 'design', 'implement', 'open-pr', 'review-pr'];
+const MAX_BODY_WORDS = 300;
+
+test('the workflow skills are lean, triggered by their description, and self-contained', () => {
+  for (const name of WORKFLOW) {
+    const text = readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf8');
+    const [, front, body] = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    assert.match(front, /^description: .*\bUse when\b/m, `${name}: says when to use it`);
+    const words = body.split(/\s+/).filter(Boolean).length;
+    assert.ok(words < MAX_BODY_WORDS, `${name}: ${words} words`);
+    assert.doesNotMatch(text, /superpowers|PR template|AGENTS\.md|CLAUDE\.md|repo(?:sitory)?'s instructions/i, name);
+    for (const other of WORKFLOW.filter((n) => n !== name)) {
+      assert.doesNotMatch(body, new RegExp(`\`${other}\`|\\b${other} skill`, 'i'), `${name} mentions ${other}`);
+    }
+  }
+});
+
 test('skills install to ~/.agents/skills, and the old Pi-only copy is removed', () => {
   const root = mkdtempSync(join(tmpdir(), 'dotfiles-skills-'));
   const home = join(root, 'home');
