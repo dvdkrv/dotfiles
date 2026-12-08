@@ -36,7 +36,6 @@ fi
 
 export PIPX_HOME="$HOME/.local/share/pipx"
 export PIPX_BIN_DIR="$HOME/.local/bin"
-export SUPERPOWERS_DISABLE_TELEMETRY=1
 
 # Stable SSH agent socket for long-running processes; it only ever points at a live agent.
 # A local connect tells a live socket from one whose login ended, without a round trip to the agent.

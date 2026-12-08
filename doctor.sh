@@ -10,7 +10,6 @@ RESET=$'\033[0m'
 
 EXPECTED_PI_VERSION="1.3.0"
 EXPECTED_PI_TOOLS="git:git@github.com:dvdkrv/pi-tools.git@v0.6.5"
-EXPECTED_SUPERPOWERS="git:github.com/obra/superpowers@v6.2.0"
 MIN_NODE_VERSION="22.19.0"
 MIN_NATS_VERSION="2.14.6"
 MIN_TMUX_VERSION="3.7"
@@ -125,16 +124,10 @@ printf "\n== Pi packages ==\n"
 if command -v pi >/dev/null 2>&1; then
     if pi_packages="$(pi list 2>/dev/null)"; then
         pi_tools_count="$(grep -Fc -- "$EXPECTED_PI_TOOLS" <<<"$pi_packages")"
-        superpowers_count="$(grep -Fc -- "$EXPECTED_SUPERPOWERS" <<<"$pi_packages")"
         if [[ "$pi_tools_count" == "1" ]]; then
             ok "pi-tools v0.6.5 is configured exactly once"
         else
             bad "pi-tools v0.6.5 must be configured exactly once"
-        fi
-        if [[ "$superpowers_count" == "1" ]]; then
-            ok "Superpowers v6.2.0 is configured exactly once"
-        else
-            bad "Superpowers v6.2.0 must be configured exactly once"
         fi
         unset pi_packages
     else
