@@ -95,3 +95,11 @@ test('without ~/.agents/skills the linker does nothing', () => {
     rmSync(home, { recursive: true, force: true });
   }
 });
+
+test('open-pr creates drafts and asks only for what was not asked', () => {
+  const text = readFileSync(join(SKILLS, 'open-pr/SKILL.md'), 'utf8');
+  assert.match(text, /A request to open a PR approves the push and the PR/);
+  assert.match(text, /gh pr create --draft/);
+  assert.match(text, /ready for review needs its own approval/);
+  assert.doesNotMatch(text, /is not approval to push/);
+});
