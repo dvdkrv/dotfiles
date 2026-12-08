@@ -43,9 +43,9 @@ test('the global instructions hold the personal core, then the overlay when ther
   const core = cat('.agents/AGENTS.md');
   assert.match(core, /^# Global agent instructions\n/);
   assert.match(core, /\*\*Review gates\.\*\*/);
-  for (const kept of [/Less is more/, /\*\*Notes\.\*\*/, /Sign every tag/]) assert.match(core, kept);
+  for (const kept of [/Less is more/, /\*\*Notes\.\*\*/, /Sign every commit and tag/]) assert.match(core, kept);
   // Rules for one step live in that step's skill, so every prompt carries only the every-prompt rules.
-  for (const moved of [/test first/i, /config value/i, /sign every commit/i, /PR template/i, /\*\*Waiting\.\*\*/, /monitor/i]) {
+  for (const moved of [/test first/i, /config value/i, /PR template/i, /\*\*Waiting\.\*\*/, /monitor/i]) {
     assert.doesNotMatch(core, moved);
   }
   assert.doesNotMatch(core, /Overlay rule/);

@@ -9,4 +9,3 @@ description: Building a change in code. Use when the user asks to implement, bui
 2. **Break each guard on purpose.** Once the tests pass, disable each check you added (a condition, a limit, an error path) one at a time, run the tests and confirm one fails, then restore it. A guard no test catches gets a test.
 3. **Every threshold is a config value.** Limits, counts, sizes, delays and timeouts are read from the project's settings, with the asked-for number as the default; never a constant in the code.
 4. **Run only the targeted tests while working,** and the full suite once at the end. If the suite fails, check each failure against the base commit and report which ones you caused (fix those) and which were already there.
-5. **Sign every commit** (`git commit -S`). If signing fails, stop and say so; never commit unsigned.

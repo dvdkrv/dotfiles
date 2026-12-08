@@ -4,7 +4,7 @@ Shared by every harness (Pi, Codex, Claude Code); managed by the dotfiles.
 
 - **Changes.** Less is more, and automatic by default. Prefer a uv-managed Python package over growing shell scripts.
 - **Review gates.** Stop for approval before pushes, PRs or anything else externally visible, unless the user already approved that step.
-- **Git.** Sign every tag. Follow the repository's commit style; default to conventional commits (`type(scope): description`, with the why in the body when it isn't obvious). Before git, run `export SSH_AUTH_SOCK="$HOME/.ssh/ssh_auth_sock"`: an inherited socket can be stale.
+- **Git.** Sign every commit and tag. Follow the repository's commit style; default to conventional commits (`type(scope): description`, with the why in the body when it isn't obvious). Before git, run `export SSH_AUTH_SOCK="$HOME/.ssh/ssh_auth_sock"`: an inherited socket can be stale.
 - **Notes.** Bold the concept and the one to three facts worth catching at a glance. Use lists only for parallel items and keep reasoning in prose. Never strip the user's own formatting.
 {{- /* Optional private layer, read from the source so that the order chezmoi writes targets in does not matter. */ -}}
 {{- $overlay := joinPath .chezmoi.sourceDir "dot_config/dotfiles-overlay/AGENTS.md" -}}
