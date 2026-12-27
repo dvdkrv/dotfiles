@@ -120,6 +120,7 @@ tmux show-options -gv status-right | grep -c continuum_save.sh   # expect 1
 
 - `dot_*`, `private_*`: files managed into `$HOME`
 - `run_*`: ordered chezmoi provisioning scripts
+- `run_after_08-enable-tailscaled.sh`: starts Tailscale at boot on systemd machines where it is installed (asks for sudo once)
 - `.chezmoitemplates/`: shared rendered shell content
 - `dot_pi/`: Pi settings
 - `dot_agents/AGENTS.md.tmpl`: global agent instructions, linked to `~/.pi/agent/AGENTS.md` and `~/.codex/AGENTS.md` and imported by `~/.claude/CLAUDE.md`; a private layer appends its own from `dot_config/dotfiles-overlay/AGENTS.md` in the same source

@@ -373,3 +373,37 @@ test('clipboard helper uses the first supported backend', () => {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(readFileSync(output, 'utf8'), 'portable clipboard');
 });
+
+function enableTailscaled(state, sudoStatus = 0) {
+  const root = mkdtempSync(join(tmpdir(), 'dotfiles-tailscaled-'));
+  const log = join(root, 'sudo.log');
+  try {
+    if (state !== undefined) {
+      writeExecutable(join(root, 'systemctl'), `#!/bin/bash\necho "${state}"\n[ "${state}" = enabled ]\n`);
+    }
+    writeExecutable(join(root, 'sudo'), `#!/bin/bash\necho "$*" >> "${log}"\nexit ${sudoStatus}\n`);
+    const script = new URL('../run_after_08-enable-tailscaled.sh', import.meta.url).pathname;
+    const result = spawnSync('/bin/bash', [script], { env: { PATH: root }, encoding: 'utf8' });
+    return { ...result, sudo: existsSync(log) ? readFileSync(log, 'utf8') : '' };
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+test('Tailscale is enabled at boot only where its service is installed but disabled', () => {
+  const disabled = enableTailscaled('disabled');
+  assert.equal(disabled.status, 0, disabled.stderr);
+  assert.equal(disabled.sudo, 'systemctl enable tailscaled.service\n');
+
+  for (const state of ['enabled', 'not-found', 'masked', undefined]) {
+    const result = enableTailscaled(state);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.sudo, '', `${state}: sudo must not run`);
+  }
+});
+
+test('failing to enable Tailscale warns without aborting chezmoi apply', () => {
+  const result = enableTailscaled('disabled', 1);
+  assert.equal(result.status, 0);
+  assert.match(result.stderr, /sudo systemctl enable tailscaled/);
+});
